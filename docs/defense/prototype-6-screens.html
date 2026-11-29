@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>南焦光年 · 微信小程序 6 页全链路高保真 UI 原型</title>
+  <style>
+    :root {
+      --bg-canvas: #F3F2EE;
+      --bg-phone: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --bg-muted: #F2F1EC;
+      --ink-primary: #18181B;
+      --ink-secondary: #52525B;
+      --ink-muted: #8A8A93;
+      --scnu-navy: #14365D;
+      --scnu-navy-soft: #EBF1F8;
+      --amber: #C47B2B;
+      --amber-soft: #FDF4E7;
+      --emerald: #177E58;
+      --emerald-soft: #E8F7F0;
+      --rose: #B93848;
+      --rose-soft: #FCECEF;
+      --border: #E6E4DD;
+      --shadow-card: 0 4px 16px rgba(24, 24, 27, 0.05);
+      --shadow-phone: 0 24px 60px rgba(20, 54, 93, 0.14), 0 4px 14px rgba(24, 24, 27, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 顶部演示控制台（导入Figma时可点击“纯净导出模式”隐藏） */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--scnu-navy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+    .studio-brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .studio-brand p {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .studio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-secondary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .ctrl-btn:hover { border-color: var(--scnu-navy); color: var(--scnu-navy); }
+    .ctrl-btn.active {
+      background: var(--scnu-navy);
+      color: #fff;
+      border-color: var(--scnu-navy);
+    }
+    .ctrl-btn.amber {
+      background: var(--amber-soft);
+      border-color: #ECC99E;
+      color: var(--amber);
+    }
+
+    /* 主画布区域 */
+    .canvas-wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 36px 28px 80px;
+    }
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 375px);
+      justify-content: center;
+      gap: 44px 36px;
+    }
+    @media (max-width: 1260px) {
+      .screens-grid { grid-template-columns: repeat(2, 375px); }
+    }
+    @media (max-width: 840px) {
+      .screens-grid { grid-template-columns: 375px; }
+    }
+    .screens-grid.single-mode {
+      grid-template-columns: 375px;
+    }
+    .screens-grid.single-mode .screen-unit { display: none; }
+    .screens-grid.single-mode .screen-unit.focused { display: flex; }
+
+    /* 纯净导出模式（方便截图或导入 Figma） */
+    body.export-clean .studio-bar,
+    body.export-clean .unit-meta { display: none !important; }
+    body.export-clean .canvas-wrap { padding: 24px; }
+    body.export-clean .phone-frame {
+      box-shadow: none;
+      border: 1px solid #DDDAD2;
+    }
+    .exit-clean-pill {
+      display: none;
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 200;
+      background: var(--ink-primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    body.export-clean .exit-clean-pill { display: block; }
+
+    .screen-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .unit-meta {
+      width: 375px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0 4px;
+    }
+    .unit-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .unit-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--scnu-navy);
+      background: var(--scnu-navy-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* 375x812 微信小程序标准画框 */
+    .phone-frame {
+      width: 375px;
+      height: 812px;
+      background: var(--bg-phone);
+      border-radius: 36px;
+      box-shadow: var(--shadow-phone);
+      border: 6px solid #1C1C20;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* 微信状态栏 + 小程序胶囊 */
+    .wx-topbar {
+      background: var(--bg-card);
+      padding: 10px 16px 8px;
+      border-bottom: 1px solid rgba(230, 228, 221, 0.7);
+      flex-shrink: 0;
+    }
+    .wx-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+    .wx-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 30px;
+    }
+    .wx-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .wx-back {
+      font-size: 16px;
+      color: var(--ink-secondary);
+      margin-right: 2px;
+    }
+    .wx-capsule {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(24, 24, 27, 0.14);
+      border-radius: 999px;
+      padding: 3px 10px;
+      background: rgba(255,255,255,0.85);
+      font-size: 11px;
+      color: var(--ink-primary);
+    }
+    .wx-capsule .sep {
+      width: 1px;
+      height: 12px;
+      background: rgba(24, 24, 27, 0.16);
+    }
+
+    /* 手机内滚动视口 */
+    .phone-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px 16px;
+      scrollbar-width: none;
+    }
+    .phone-body::-webkit-scrollbar { display: none; }
+
+    /* 底部小程序 TabBar / 动作栏 */
+    .wx-tabbar {
+      height: 58px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      padding-bottom: 6px;
+      flex-shrink: 0;
+    }
+    .tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .tab-item.active { color: var(--scnu-navy); font-weight: 700; }
+    .tab-dot { font-size: 15px; line-height: 1; }
+
+    .bottom-cta-bar {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* 通用 UI 原子件 */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .pill-navy { background: var(--scnu-navy-soft); color: var(--scnu-navy); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-green { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-rose { background: var(--rose-soft); color: var(--rose); }
+    .pill-gray { background: var(--bg-muted); color: var(--ink-secondary); }
+
+    .btn-primary {
+      background: var(--scnu-navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--scnu-navy);
+      border: 1px solid var(--scnu-navy);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* === Page 1: 首页 === */
+    .campus-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .campus-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--scnu-navy);
+    }
+    .search-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .ai-chip {
+      font-size: 10px;
+      background: var(--scnu-navy-soft);
+      color: var(--scnu-navy);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .tag-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .tag-row::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-chip.active {
+      background: var(--ink-primary);
+      color: #fff;
+      border-color: var(--ink-primary);
+    }
+    .sub-filter {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+    .photo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .photo-cover {
+      height: 126px;
+      position: relative;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cover-jp { background: linear-gradient(135deg, #DCE7EF 0%, #B8CEDE 45%, #E9DFC8 100%); }
+    .cover-film { background: linear-gradient(135deg, #3A322C 0%, #7C5B3E 52%, #D4A97A 100%); }
+    .cover-grad { background: linear-gradient(135deg, #1E3A5F 0%, #3E6689 55%, #D9CBB5 100%); }
+    .watermark {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      font-size: 9px;
+      color: rgba(255,255,255,0.82);
+      letter-spacing: 0.6px;
+      background: rgba(24,24,27,0.28);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .match-badge {
+      background: rgba(24, 24, 27, 0.72);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .photo-card-info { padding: 10px 12px; }
+    .p-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .p-user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .p-name { font-size: 13px; font-weight: 700; }
+    .p-sub { font-size: 10px; color: var(--ink-muted); }
+    .price-text { font-size: 13px; font-weight: 800; color: var(--ink-primary); }
+    .price-text span { font-size: 10px; font-weight: 500; color: var(--ink-muted); }
+    .p-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+
+    /* === Page 2: 数字档案主页 === */
+    .profile-hero {
+      background: linear-gradient(155deg, #14365D 0%, #234E7D 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .hero-top { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+    .hero-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.55);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+    .metric-val { font-size: 15px; font-weight: 800; }
+    .metric-lbl { font-size: 10px; opacity: 0.82; }
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 10px;
+    }
+    .cal-head { color: var(--ink-muted); font-weight: 600; padding-bottom: 4px; }
+    .cal-cell {
+      padding: 6px 2px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .cal-free { background: var(--emerald-soft); color: var(--emerald); }
+    .cal-booked { background: var(--scnu-navy-soft); color: var(--scnu-navy); }
+    .cal-busy { background: var(--bg-muted); color: var(--ink-muted); text-decoration: line-through; }
+    .cal-cell.selected { border-color: var(--scnu-navy); box-shadow: 0 0 0 1px var(--scnu-navy); }
+    .gallery-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .g-thumb {
+      height: 76px;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 5px;
+      font-size: 9px;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* === Page 3: 双向订单卡 === */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .step-item { font-size: 10px; color: var(--ink-muted); }
+    .step-bar { height: 4px; border-radius: 4px; background: var(--border); margin-bottom: 4px; }
+    .step-item.done { color: var(--scnu-navy); font-weight: 700; }
+    .step-item.done .step-bar { background: var(--scnu-navy); }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 12px;
+    }
+    .kv-row:last-child { border-bottom: none; }
+    .kv-k { color: var(--ink-secondary); }
+    .kv-v { font-weight: 600; color: var(--ink-primary); text-align: right; }
+    .notice-box {
+      background: var(--amber-soft);
+      border: 1px solid #F0D5AE;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #8A5316;
+      margin-bottom: 10px;
+    }
+    .dual-confirm {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .sign-card {
+      background: var(--bg-muted);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 11px;
+    }
+    .sign-card.ok {
+      background: var(--emerald-soft);
+      border: 1px solid #B7E5D3;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+    }
+
+    /* === Page 4: 交付存证与评价 === */
+    .hash-card {
+      background: #141B24;
+      color: #E2ECF7;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      border: 1px solid #263547;
+    }
+    .hash-code {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      background: rgba(255,255,255,0.07);
+      padding: 6px 8px;
+      border-radius: 8px;
+      word-break: break-all;
+      color: #8CD3B8;
+      margin: 6px 0;
+    }
+    .weight-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--emerald-soft);
+      border: 1px solid #B6E3D0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .star-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      padding: 4px 0;
+    }
+    .stars { color: var(--amber); letter-spacing: 2px; font-size: 14px; }
+
+    /* === Page 5: 三级实名认证与阅后即焚 === */
+    .pipl-banner {
+      background: linear-gradient(135deg, #14365D 0%, #1F4E79 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .tier-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .tier-card.active {
+      border-color: var(--scnu-navy);
+      background: #F7FAFD;
+    }
+    .upload-slot-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .upload-box {
+      border: 1.5px dashed #B8C4D4;
+      border-radius: 10px;
+      padding: 12px 6px;
+      text-align: center;
+      font-size: 10px;
+      color: var(--scnu-navy);
+      background: #FAFBFD;
+    }
+    .burn-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      color: var(--rose);
+      background: var(--rose-soft);
+      padding: 7px 10px;
+      border-radius: 10px;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* === Page 6: B端社团阶梯套餐大厅 === */
+    .b-hero {
+      background: linear-gradient(135deg, #1B2430 0%, #14365D 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .pkg-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .pkg-card.featured {
+      border: 1.5px solid var(--scnu-navy);
+      box-shadow: 0 6px 18px rgba(20, 54, 93, 0.08);
+    }
+    .pkg-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--scnu-navy);
+    }
+    .pkg-list {
+      margin: 6px 0 8px 14px;
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部控制条（汇报预览 / 切单页截图 / 隐藏控制条导入 Figma） -->
+  <header class="studio-bar">
+    <div class="studio-brand">
+      <div class="brand-mark">南焦</div>
+      <div>
+        <h1>南焦光年 · 微信小程序 6 页全链路高保真原型（375 × 812）</h1>
+        <p>极简画廊风（暖白底 + 深炭字 + 华师深蓝 + 暖琥珀）· 供何昇龙答辩演示 & 周林枫 PPT 排版 & Figma 导入微调</p>
+      </div>
+    </div>
+    <div class="studio-controls">
+      <button class="ctrl-btn active" onclick="setView('all', this)">6页全景预览</button>
+      <button class="ctrl-btn" onclick="setView('s1', this)">P1 首页检索</button>
+      <button class="ctrl-btn" onclick="setView('s2', this)">P2 数字档案</button>
+      <button class="ctrl-btn" onclick="setView('s3', this)">P3 双向订单卡</button>
+      <button class="ctrl-btn" onclick="setView('s4', this)">P4 存证与评价</button>
+      <button class="ctrl-btn" onclick="setView('s5', this)">P5 三级认证</button>
+      <button class="ctrl-btn" onclick="setView('s6', this)">P6 社团B端</button>
+      <button class="ctrl-btn amber" onclick="toggleCleanMode()">纯净截图 / Figma导出模式</button>
+    </div>
+  </header>
+
+  <button class="exit-clean-pill" onclick="toggleCleanMode()">退出纯净模式</button>
+
+  <main class="canvas-wrap">
+    <section class="screens-grid" id="screensGrid">
+
+      <!-- ==================== PAGE 1: 首页（风格标签筛选 + 摄影师列表） ==================== -->
+      <article class="screen-unit" id="s1">
+        <div class="unit-meta">
+          <span class="unit-title">P1 · 首页：风格标签精准匹配</span>
+          <span class="unit-tag">C端入口 / 标签引擎</span>
+        </div>
+        <div class="phone-frame">
+          <div class="wx-topbar">
+            <div class="wx-status"><span>09:41</span><span>5G 100%</span></div>
+            <div class="wx-nav">
+              <div class="wx-nav-left">南焦光年 <span class="pill pill-navy">华师站</span></div>
+              <div class="wx-capsule"><span>•••</span><span class="sep"></span><span>◎</span></div>
+            </div>
+          </div>
+
+          <div class="phone-body">
+            <div class="campus-header">
+              <div class="campus-badge">📍 华南师范大学 · 全校区可约</div>
+              <span class="pill pill-green">✓ 校内实名认证</span>
+            </div>
+
+            <div class="search-box">
+              <span>🔍 搜风格标签：日系、毕业照、胶片...</span>
+              <span class="ai-chip">风格匹配</span>
+            </div>
+
+            <!-- 可交互风格标签 -->
+            <div class="tag-row" id="homeTags">
+              <button class="filter-chip active" onclick="filterStyle('all', this)">全部推荐</button>
+              <button class="filter-chip" onclick="filterStyle('jp', this)">日系清新</button>
+              <button class="filter-chip" onclick="filterStyle('grad', this)">毕业照</button>
+              <button class="filter-chip" onclick="filterStyle('film', this)">复古胶片</button>
+              <button class="filter-chip" onclick="filterStyle('event', this)">活动跟拍</button>
+            </div>
+
+            <div class="sub-filter">
+              <span><strong>综合信用排序</strong> ▾</span>
+              <span>预算 50-200元 ▾</span>
+              <span>仅看本周可约 ▾</span>
+            </div>
+
+            <!-- 摄影师卡片 1 -->
+            <div class="photo-card" data-style="jp grad">
+              <div class="photo-cover cover-jp">
+                <div class="cover-top">
+                  <span class="pill pill-amber">⭐ 信用 4.94 · 已履约 28 单</span>
+                  <span class="match-badge">风格契合 96%</span>
+                </div>
+                <div style="font-size:13px;font-weight:700;color:#14365D;">石牌木棉道 · 日系毕业写真集</div>
+                <span class="watermark">南焦光年 · @林屿视觉</span>
+              </div>
+              <div class="photo-card-info">
+                <div class="p-head">
+                  <div class="p-user">
+                    <div class="avatar" style="background:#14365D;">林</div>
+                    <div>
+                      <div class="p-name">林屿 · 23级数媒 <span class="pill pill-navy">L1认证</span></div>
+                      <div class="p-sub">石牌/大学城 · 准时率 100% · Sony A7M4</div>
+                    </div>
+                  </div>
+                  <div class="price-text">¥120<span>/套</span></div>
+                </div>
+                <div class="p-tags">
+                  <span class="pill pill-gray">日系清新</span>
+                  <span class="pill pill-gray">毕业照</span>
+                  <span class="pill pill-gray">底片全送</span>
+                  <span class="pill pill-green">本周六可约</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 摄影师卡片 2 -->
+            <div class="photo-card" data-style="film">
+              <div class="photo-cover cover-film">
+                <div class="cover-top">
+                  <span class="pill pill-amber">⭐ 信用 4.89 · 已履约 19 单</span>
+                  <span class="match-badge">风格契合 91%</span>
+                </div>
+                <div style="font-size:13px;font-weight:700;color:#FFF;">大学城黄昏 · 情绪复古胶片</div>
+                <span class="watermark">南焦光年 · @阿澈Film</span>
+              </div>
+              <div class="photo-card-info">
+                <div class="p-head">
+                  <div class="p-user">
+                    <div class="avatar" style="background:#7C5B3E;">澈</div>
+                    <div>
+                      <div class="p-name">陈澈 · 校友青年摄影师 <span class="pill pill-amber">终身档案</span></div>
+                      <div class="p-sub">大学城校区 · 准时率 98% · Fuji X-T5</div>
+                    </div>
+                  </div>
+                  <div class="price-text">¥150<span>/套</span></div>
+                </div>
+                <div class="p-tags">
+                  <span class="pill pill-gray">复古胶片</span>
+                  <span class="pill pill-gray">情绪感</span>
+                  <span class="pill pill-gray">引导摆姿</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 摄影师卡片 3 -->
+            <div class="photo-card" data-style="grad event">
+              <div class="photo-cover cover-grad">
+                <div class="cover-top">
+                  <span class="pill pill-green">团委推荐 · 活动跟拍专精</span>
+                  <span class="match-badge">同类活动 14 场</span>
+                </div>
+                <div style="font-size:13px;font-weight:700;color:#FFF;">晚会舞台与毕业合影纪实</div>
+                <span class="watermark">南焦光年 · @许诺纪实</span>
+              </div>
+              <div class="photo-card-info">
+                <div class="p-head">
+                  <div class="p-user">
+                    <div class="avatar" style="background:#2A5C8A;">许</div>
+                    <div>
+                      <div class="p-name">许诺 · 校摄协骨干 <span class="pill pill-navy">L2认证</span></div>
+                      <div class="p-sub">南海/石牌 · 准时率 100% · Canon R6II</div>
+                    </div>
+                  </div>
+                  <div class="price-text">¥100<span>起</span></div>
+                </div>
+                <div class="p-tags">
+                  <span class="pill pill-gray">晚会跟拍</span>
+                  <span class="pill pill-gray">毕业照</span>
+                  <span class="pill pill-gray">极速返图</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <nav class="wx-tabbar">
+            <div class="tab-item active"><span class="tab-dot">◎</span><span>发现档案</span></div>
+            <div class="tab-item"><span class="tab-dot">◈</span><span>社团跟拍</span></div>
+            <div class="tab-item"><span class="tab-dot">▤</span><span>订单卡</span></div>
+            <div class="tab-item"><span class="tab-dot">◯</span><span>我的档案</span></div>
+          </nav>
+        </div>
+      </article>
+
+      <!-- ==================== PAGE 2: 摄影师数字档案页（作品集 + 档期日历） ==================== -->
+      <article class="screen-unit" id="s2">
+        <div class="unit-meta">
+          <span class="unit-title">P2 · 摄影师数字档案与自主档期</span>
+          <span class="unit-tag">何昇龙主讲 / 档案跟着人走</span>
+        </div>
+        <div class="phone-frame">
+          <div class="wx-topbar">
+            <div class="wx-status"><span>09:42</span><span>5G 100%</span></div>
+            <div class="wx-nav">
+              <div class="wx-nav-left"><span class="wx-back">‹</span> 数字档案主页</div>
+              <div class="wx-capsule"><span>•••</span><span class="sep"></span><span>◎</span></div>
+            </div>
+          </div>
+
+          <div class="phone-body">
+            <div class="profile-hero">
+              <div class="hero-top">
+                <div class="hero-avatar">林屿</div>
+                <div style="flex:1;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <strong style="font-size:15px;">林屿</strong>
+                    <span class="pill" style="background:rgba(255,255,255,0.2);color:#fff;">✓ 华师实名认证</span>
+                    <span class="pill" style="background:#FDF4E7;color:#9C5C14;">PRO 名片</span>
+                  </div>
+                  <div style="font-size:11px;opacity:0.86;margin-top:3px;">
+                    2023级 · 常驻石牌/大学城 · 毕业可无损转青年摄影师
+                  </div>
+                </div>
+              </div>
+              <div class="hero-metrics">
+                <div><div class="metric-val">4.94</div><div class="metric-lbl">贝叶斯信用分</div></div>
+                <div><div class="metric-val">28单</div><div class="metric-lbl">100%存证履约</div></div>
+                <div><div class="metric-val">100%</div><div class="metric-lbl">按时到场率</div></div>
+              </div>
+            </div>
+
+            <!-- 器材与版权背书 -->
+            <div class="card">
+              <div class="section-title">
+                <span>器材与风格标签</span>
+                <span class="pill pill-green">已签《原创授权协议》</span>
+              </div>
+              <div style="font-size:11px;color:var(--ink-secondary);margin-bottom:7px;">
+                📷 Sony A7M4 · 50mm F1.4 GM · 35mm F1.8 · 补光灯
+              </div>
+              <div class="p-tags" style="margin-top:0;">
+                <span class="pill pill-navy">日系清新</span>
+                <span class="pill pill-navy">毕业照</span>
+                <span class="pill pill-navy">情绪人像</span>
+                <span class="pill pill-gray">引导摆姿</span>
+                <span class="pill pill-gray">5天内交付</span>
+              </div>
+            </div>
+
+            <!-- 自主档期日历 -->
+            <div class="card">
+              <div class="section-title">
+                <span>2027年5月 · 自主档期日历</span>
+                <span style="font-size:10px;color:var(--ink-muted);">摄影师自主开关，绝不强制派单</span>
+              </div>
+              <div class="cal-grid">
+                <div class="cal-head">一</div><div class="cal-head">二</div><div class="cal-head">三</div><div class="cal-head">四</div><div class="cal-head">五</div><div class="cal-head">六</div><div class="cal-head">日</div>
+                <div class="cal-cell cal-busy">17</div>
+                <div class="cal-cell cal-busy">18</div>
+                <div class="cal-cell cal-free" onclick="selectCal(this,'5月19日 下午可约')">19</div>
+                <div class="cal-cell cal-free selected" onclick="selectCal(this,'5月20日 下午可约')">20</div>
+                <div class="cal-cell cal-booked">21</div>
+                <div class="cal-cell cal-free" onclick="selectCal(this,'5月22日 全天可约')">22</div>
+                <div class="cal-cell cal-free" onclick="selectCal(this,'5月23日 下午可约')">23</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:10px;">
+                <span id="calHint" style="color:var(--scnu-navy);font-weight:700;">已选：5月20日 下午可约</span>
+                <span style="color:var(--ink-muted);">🟢可约 · 🔵已锁单 · ⚪上课忙碌</span>
+              </div>
+            </div>
+
+            <!-- 结构化历史作品集 -->
+            <div class="card" style="margin-bottom:0;">
+              <div class="section-title">
+                <span>结构化数字作品库（共 6 组）</span>
+                <span style="font-size:10px;color:var(--scnu-navy);">跨届永久留存 ›</span>
+              </div>
+              <div class="gallery-mini">
+                <div class="g-thumb cover-jp">毕业照 · 9图</div>
+                <div class="g-thumb cover-film">胶片人像 · 12图</div>
+                <div class="g-thumb cover-grad">草坪写真 · 9图</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-cta-bar">
+            <div>
+              <div style="font-size:15px;font-weight:800;color:var(--ink-primary);">¥120 <span style="font-size:10px;font-weight:500;color:var(--ink-muted);">参考/套</span></div>
+              <div style="font-size:10px;color:var(--ink-muted);">平台不收定金 · 线下结算</div>
+            </div>
+            <button class="btn-primary" style="flex:1;">发起双向订单卡</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PAGE 3: 双向订单卡确认页 ==================== -->
+      <article class="screen-unit" id="s3">
+        <div class="unit-meta">
+          <span class="unit-title">P3 · 双向订单卡与电子协议确认</span>
+          <span class="unit-tag">何昇龙主讲 / 防临时加价</span>
+        </div>
+        <div class="phone-frame">
+          <div class="wx-topbar">
+            <div class="wx-status"><span>09:44</span><span>5G 100%</span></div>
+            <div class="wx-nav">
+              <div class="wx-nav-left"><span class="wx-back">‹</span> 双向订单卡</div>
+              <div class="wx-capsule"><span>•••</span><span class="sep"></span><span>◎</span></div>
+            </div>
+          </div>
+
+          <div class="phone-body">
+            <!-- 订单状态机进度条 -->
+            <div class="stepper">
+              <div class="step-item done"><div class="step-bar"></div>1.双向确认</div>
+              <div class="step-item done"><div class="step-bar"></div>2.锁定档期</div>
+              <div class="step-item"><div class="step-bar"></div>3.交付存证</div>
+              <div class="step-item"><div class="step-bar"></div>4.加权互评</div>
+            </div>
+
+            <div class="notice-box">
+              💡 <strong>无资金池声明</strong>：本平台不代收代付、不托管定金。订单卡用于锁定双方约定细则，防范临时加价与爽约，费用由双方线下自行结算。
+            </div>
+
+            <div class="card">
+              <div class="section-title">
+                <span>订单编号 NJ-20270520-084</span>
+                <span class="pill pill-green">已锁定档期</span>
+              </div>
+              <div class="kv-row"><span class="kv-k">拍摄时间</span><span class="kv-v">2027-05-20 15:00 - 17:00</span></div>
+              <div class="kv-row"><span class="kv-k">拍摄地点</span><span class="kv-v">华师石牌校区行政楼草坪（公共场所）</span></div>
+              <div class="kv-row"><span class="kv-k">约定风格</span><span class="kv-v">日系清新 · 毕业照</span></div>
+              <div class="kv-row"><span class="kv-k">明码约定价格</span><span class="kv-v" style="color:var(--scnu-navy);font-size:14px;">¥120（无隐形消费）</span></div>
+              <div class="kv-row"><span class="kv-k">交付约定</span><span class="kv-v">底片全送 + 精修 9 张，5 日内交付</span></div>
+            </div>
+
+            <!-- 双向电子确认签名 -->
+            <div class="card">
+              <div class="section-title">
+                <span>双方在线确认凭证</span>
+                <span style="font-size:10px;color:var(--emerald);">服务端时间已上链锁定</span>
+              </div>
+              <div class="dual-confirm">
+                <div class="sign-card ok">
+                  <div style="font-weight:700;color:var(--emerald);">✓ 需求方已确认</div>
+                  <div style="font-size:10px;color:var(--ink-secondary);margin-top:2px;">苏同学（国际商学院）</div>
+                  <div style="font-size:9px;color:var(--ink-muted);font-family:var(--font-mono);">05-18 14:21:05</div>
+                </div>
+                <div class="sign-card ok">
+                  <div style="font-weight:700;color:var(--emerald);">✓ 摄影师已确认</div>
+                  <div style="font-size:10px;color:var(--ink-secondary);margin-top:2px;">林屿（L1实名认证）</div>
+                  <div style="font-size:9px;color:var(--ink-muted);font-family:var(--font-mono);">05-18 14:26:49</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 肖像权与版权保护 -->
+            <div class="card" style="margin-bottom:0;">
+              <div class="section-title">
+                <span>法务合规保护（解决 31.1% 隐私顾虑）</span>
+              </div>
+              <div class="check-row">
+                <span style="color:var(--emerald);font-weight:800;">☑</span>
+                <span><strong>《肖像权许可》</strong>：未经需求方书面勾选同意，摄影师不得将成片公开发布至小红书/抖音等平台。</span>
+              </div>
+              <div class="check-row">
+                <span style="color:var(--emerald);font-weight:800;">☑</span>
+                <span><strong>校园安全与调解保障</strong>：建议校内公共场所拍摄；如遇拖延交片，可一键申请「校园调解员」介入。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-cta-bar">
+            <button class="btn-outline">申请校园调解</button>
+            <button class="btn-primary" style="flex:1;">摄影师上传交付存证</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PAGE 4: 交付存证与加权评价页 ==================== -->
+      <article class="screen-unit" id="s4">
+        <div class="unit-meta">
+          <span class="unit-title">P4 · 交付时间戳存证与 1.0 权重评价</span>
+          <span class="unit-tag">反作弊核心 / SHA-256存证</span>
+        </div>
+        <div class="phone-frame">
+          <div class="wx-topbar">
+            <div class="wx-status"><span>09:46</span><span>5G 100%</span></div>
+            <div class="wx-nav">
+              <div class="wx-nav-left"><span class="wx-back">‹</span> 交付存证与评价</div>
+              <div class="wx-capsule"><span>•••</span><span class="sep"></span><span>◎</span></div>
+            </div>
+          </div>
+
+          <div class="phone-body">
+            <!-- 不可篡改服务端存证卡 -->
+            <div class="hash-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:12px;font-weight:700;">🔒 云端不可篡改交付存证</span>
+                <span class="pill" style="background:rgba(140,211,184,0.18);color:#8CD3B8;">只读存证已核验</span>
+              </div>
+              <div style="font-size:10px;opacity:0.78;margin-top:6px;">
+                服务端可信时间戳：<span style="font-family:var(--font-mono);color:#fff;">2027-05-23 19:42:18 UTC+8</span>
+              </div>
+              <div style="font-size:10px;opacity:0.78;margin-top:3px;">交付文件 SHA-256 存证摘要：</div>
+              <div class="hash-code">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</div>
+              <div style="display:flex;justify-content:space-between;font-size:9px;opacity:0.75;">
+                <span>✓ 客户端不可改删</span>
+                <span>✓ 异设备指纹校验通过</span>
+                <span>✓ 纳入10%抽检池</span>
+              </div>
+            </div>
+
+            <!-- 交付样片缩略凭证 -->
+            <div class="card">
+              <div class="section-title">
+                <span>已核验交付样片凭证（3 张）</span>
+                <span class="pill pill-green">需求方已确认收片</span>
+              </div>
+              <div class="gallery-mini">
+                <div class="g-thumb cover-jp">精修样片 #1</div>
+                <div class="g-thumb cover-grad">精修样片 #2</div>
+                <div class="g-thumb cover-film">交付网盘凭证</div>
+              </div>
+            </div>
+
+            <!-- 评价权重差异展示 -->
+            <div class="weight-banner">
+              <div>
+                <div style="font-size:12px;font-weight:800;color:var(--emerald);">本次评价生效权重：1.0×（全权重）</div>
+                <div style="font-size:10px;color:var(--ink-secondary);margin-top:2px;">已匹配双向订单卡 + 交付哈希存证（纯文字无凭证评价仅计 0.3×）</div>
+              </div>
+              <span style="font-size:20px;">🛡️</span>
+            </div>
+
+            <!-- 多维评分 -->
+            <div class="card" style="margin-bottom:0;">
+              <div class="section-title"><span>双向真实评价</span><span style="font-size:10px;color:var(--ink-muted);">计入贝叶斯信用分</span></div>
+              <div class="star-row"><span>成片符合预期（70.9%最关注）</span><span class="stars">★★★★★</span></div>
+              <div class="star-row"><span>按时到场与履约（60.6%最关注）</span><span class="stars">★★★★★</span></div>
+              <div class="star-row"><span>价格透明无加价</span><span class="stars">★★★★★</span></div>
+              <div style="background:var(--bg-muted);border-radius:10px;padding:9px;font-size:11px;color:var(--ink-primary);margin-top:8px;">
+                “摄影师提前10分钟到草坪踩点，全程教摆姿不尴尬！第3天就收到精修图，完全符合我想要的日系毕业照风格，没有额外收费。”
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-cta-bar">
+            <button class="btn-primary" style="width:100%;">提交真实评价并沉淀至档案</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PAGE 5: 三级实名认证与“阅后即焚”提示页 ==================== -->
+      <article class="screen-unit" id="s5">
+        <div class="unit-meta">
+          <span class="unit-title">P5 · 三级实名认证与个保法“只验不存”</span>
+          <span class="unit-tag">隐私合规 / 阅后即焚</span>
+        </div>
+        <div class="phone-frame">
+          <div class="wx-topbar">
+            <div class="wx-status"><span>09:48</span><span>5G 100%</span></div>
+            <div class="wx-nav">
+              <div class="wx-nav-left"><span class="wx-back">‹</span> 高校实名认证</div>
+              <div class="wx-capsule"><span>•••</span><span class="sep"></span><span>◎</span></div>
+            </div>
+          </div>
+
+          <div class="phone-body">
+            <div class="pipl-banner">
+              <div style="font-size:13px;font-weight:800;margin-bottom:4px;">🛡️ 严格遵循《个人信息保护法》</div>
+              <div style="font-size:11px;opacity:0.9;line-height:1.5;">
+                坚持“最小必要”原则：证件仅用于核验真实高校在籍身份，<strong>只验不存、绝不落库</strong>；系统仅保留不可逆脱敏哈希，支持随时一键注销即删除。
+              </div>
+            </div>
+
+            <!-- 三级认证可切换 -->
+            <div class="tier-card" onclick="selectTier(this)">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:12px;">L1 · 校内统一身份认证（CAS 主通道）</strong>
+                <span class="pill pill-navy">接口预留</span>
+              </div>
+              <div style="font-size:10px;color:var(--ink-secondary);margin-top:3px;">
+                对接学校信息中心统一认证，一键核验本校在籍身份，零上传材料。
+              </div>
+            </div>
+
+            <div class="tier-card" onclick="selectTier(this)">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:12px;">L2 · 学信网在线验证报告（OCR 辅通道）</strong>
+                <span class="pill pill-green">秒级核验</span>
+              </div>
+              <div style="font-size:10px;color:var(--ink-secondary);margin-top:3px;">
+                上传《教育部学籍在线验证报告》或在线验证码，内存 OCR 核验完即刻销毁。
+              </div>
+            </div>
+
+            <div class="tier-card active" onclick="selectTier(this)">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:12px;">L3 · 学生证 + 校园卡双证复核（MVP 兜底）</strong>
+                <span class="pill pill-amber">当前推荐</span>
+              </div>
+              <div style="font-size:10px;color:var(--ink-secondary);margin-top:3px;">
+                上传至私有临时隔离区，运营复核通过瞬间触发云函数物理删除原图。
+              </div>
+              <div class="upload-slot-row">
+                <div class="upload-box">
+                  <div style="font-size:18px;margin-bottom:2px;">🪪</div>
+                  <div>上传学生证内页</div>
+                  <div style="font-size:9px;color:var(--ink-muted);">仅限核验学校与年级</div>
+                </div>
+                <div class="upload-box">
+                  <div style="font-size:18px;margin-bottom:2px;">🎓</div>
+                  <div>上传校园卡正面</div>
+                  <div style="font-size:9px;color:var(--ink-muted);">核验完自动物理销毁</div>
+                </div>
+              </div>
+              <div class="burn-strip">
+                🔥 阅后即焚承诺：审核结束瞬间自动调用 deleteFile 销毁原图，24h 定时脚本兜底清零。
+              </div>
+            </div>
+
+            <!-- 单独同意与未成年人拦截 -->
+            <div class="card" style="margin-bottom:0;">
+              <div class="check-row" style="margin-top:0;">
+                <span style="color:var(--scnu-navy);font-weight:800;">☑</span>
+                <span><strong>单独同意</strong>：我已知晓并授权平台仅对本次证件进行一次性真实性核验，不长期保存原图。</span>
+              </div>
+              <div class="check-row">
+                <span style="color:var(--rose);font-weight:800;">☑</span>
+                <span><strong>年龄合规声明</strong>：本人承诺已年满 <strong>18 周岁</strong>（平台严禁未成年人注册）。</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-cta-bar">
+            <button class="btn-primary" style="width:100%;">提交认证（审完即焚）</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== PAGE 6: B端社团阶梯跟拍套餐大厅 ==================== -->
+      <article class="screen-unit" id="s6">
+        <div class="unit-meta">
+          <span class="unit-title">P6 · B端社团阶梯跟拍套餐大厅</span>
+          <span class="unit-tag">B端破局 / 阶梯预算匹配</span>
+        </div>
+        <div class="phone-frame">
+          <div class="wx-topbar">
+            <div class="wx-status"><span>09:50</span><span>5G 100%</span></div>
+            <div class="wx-nav">
+              <div class="wx-nav-left">社团与活动跟拍 <span class="pill pill-amber">B端专享</span></div>
+              <div class="wx-capsule"><span>•••</span><span class="sep"></span><span>◎</span></div>
+            </div>
+          </div>
+
+          <div class="phone-body">
+            <div class="b-hero">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <strong style="font-size:14px;">校团委 / 社团活动标准化跟拍</strong>
+                <span class="pill" style="background:rgba(255,255,255,0.18);color:#fff;">首年公益0佣金</span>
+              </div>
+              <div style="font-size:11px;opacity:0.86;">
+                告别“拉群碰运气”：优先匹配 <strong>按时到场率 ≥98%</strong> 且具备 <strong>同类活动作品</strong> 的实名摄影师。
+              </div>
+            </div>
+
+            <!-- 阶梯套餐 1：基础会议记录 -->
+            <div class="pkg-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div>
+                  <span class="pill pill-gray">入门团日 / 讲座</span>
+                  <div style="font-size:14px;font-weight:800;margin-top:4px;">基础会议与团日记录套餐</div>
+                </div>
+                <div class="pkg-price">¥200<span style="font-size:10px;font-weight:500;color:var(--ink-muted);">/场</span></div>
+              </div>
+              <ul class="pkg-list">
+                <li>2 小时内单机位全程跟拍（讲座 / 团日 / 表彰会）</li>
+                <li>活动结束当晚交付 15 张精选推送图 + 全量底片</li>
+                <li>匹配要求：按时到场率 100% + 校内认证摄影师</li>
+              </ul>
+              <button class="btn-outline" style="width:100%;padding:7px;">一键发布该套餐需求</button>
+            </div>
+
+            <!-- 阶梯套餐 2：中型活动/军训/招新 -->
+            <div class="pkg-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div>
+                  <span class="pill pill-amber">迎新季 / 运动会热选</span>
+                  <div style="font-size:14px;font-weight:800;margin-top:4px;">中型赛事与招新纪实套餐</div>
+                </div>
+                <div class="pkg-price">¥500<span style="font-size:10px;font-weight:500;color:var(--ink-muted);">/场</span></div>
+              </div>
+              <ul class="pkg-list">
+                <li>半天（4小时）跟拍 + 现场花絮抓拍与大合照</li>
+                <li>含 40 张精修调色，支持公众号/官方推文快速出图</li>
+              </ul>
+              <button class="btn-outline" style="width:100%;padding:7px;">一键发布该套餐需求</button>
+            </div>
+
+            <!-- 阶梯套餐 3：大型晚会 -->
+            <div class="pkg-card featured" style="margin-bottom:0;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div>
+                  <span class="pill pill-navy">学院晚会 / 十佳歌手</span>
+                  <div style="font-size:14px;font-weight:800;margin-top:4px;">大型晚会双机位跟拍套餐</div>
+                </div>
+                <div class="pkg-price">¥800<span style="font-size:10px;font-weight:500;color:var(--ink-muted);">/场</span></div>
+              </div>
+              <ul class="pkg-list">
+                <li>双机位（长焦舞台特写 + 广角全景）+ 提前彩排踩点</li>
+                <li>含 80 张精修 + 活动次日交付，支持跨校合伙人调度</li>
+              </ul>
+              <button class="btn-primary" style="width:100%;padding:8px;">预约校摄协认证团队</button>
+            </div>
+          </div>
+
+          <nav class="wx-tabbar">
+            <div class="tab-item"><span class="tab-dot">◎</span><span>发现档案</span></div>
+            <div class="tab-item active"><span class="tab-dot">◈</span><span>社团跟拍</span></div>
+            <div class="tab-item"><span class="tab-dot">▤</span><span>订单卡</span></div>
+            <div class="tab-item"><span class="tab-dot">◯</span><span>我的档案</span></div>
+          </nav>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <script>
+    function setView(mode, btn) {
+      const grid = document.getElementById('screensGrid');
+      document.querySelectorAll('.studio-controls .ctrl-btn:not(.amber)').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.screen-unit').forEach(u => u.classList.remove('focused'));
+      if (mode === 'all') {
+        grid.classList.remove('single-mode');
+      } else {
+        grid.classList.add('single-mode');
+        const target = document.getElementById(mode);
+        if (target) target.classList.add('focused');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleCleanMode() {
+      document.body.classList.toggle('export-clean');
+    }
+
+    function filterStyle(tag, btn) {
+      document.querySelectorAll('#homeTags .filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#s1 .photo-card').forEach(card => {
+        const styles = card.getAttribute('data-style') || '';
+        card.style.display = (tag === 'all' || styles.includes(tag)) ? 'block' : 'none';
+      });
+    }
+
+    function selectCal(el, text) {
+      document.querySelectorAll('#s2 .cal-cell').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('calHint').textContent = '已选：' + text;
+    }
+
+    function selectTier(el) {
+      document.querySelectorAll('#s5 .tier-card').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>
