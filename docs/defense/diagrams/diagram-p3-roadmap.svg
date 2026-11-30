@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680">
+  <defs>
+    <style>
+      .f { font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
+      .mono { font-family: Consolas, Menlo, monospace; }
+    </style>
+    <filter id="sh3" x="-3%" y="-4%" width="106%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#14365D" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1280" height="680" rx="20" fill="#FAF9F6"/>
+  <rect x="1" y="1" width="1278" height="678" rx="19" fill="none" stroke="#E6E4DD" stroke-width="1.5"/>
+
+  <!-- 顶栏 -->
+  <rect x="36" y="26" width="184" height="28" rx="14" fill="#14365D"/>
+  <text x="128" y="45" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" class="f">P3 · 2027 研发与交付排期</text>
+  <text x="236" y="45" fill="#52525B" font-size="14" font-weight="600" class="f">锁死 1-3 月 MVP 四条主链路 · 4-6 月毕业季压测 · 暑期软著申报 · 年底结题验收</text>
+
+  <!-- 甘特图主卡片 -->
+  <g filter="url(#sh3)">
+    <rect x="36" y="76" width="1208" height="448" rx="16" fill="#FFFFFF" stroke="#E6E4DD" stroke-width="1.5"/>
+  </g>
+
+  <!-- 月份刻度表头 (左侧标签宽 250px: x=36..286；12个月每格 79.8px: x=286..1244) -->
+  <rect x="36" y="76" width="1208" height="48" rx="16" fill="#F2F1EC"/>
+  <rect x="36" y="108" width="1208" height="16" fill="#F2F1EC"/>
+  <text x="160" y="106" text-anchor="middle" fill="#14365D" font-size="14" font-weight="800" class="f">研发阶段与核心交付</text>
+
+  <!-- 垂直网格线 + 月份标题 -->
+  <g stroke="#EAE8E1" stroke-width="1">
+    <line x1="286" y1="76" x2="286" y2="524"/>
+    <line x1="366" y1="76" x2="366" y2="524"/>
+    <line x1="446" y1="76" x2="446" y2="524"/>
+    <line x1="526" y1="76" x2="526" y2="524"/>
+    <line x1="606" y1="76" x2="606" y2="524"/>
+    <line x1="686" y1="76" x2="686" y2="524"/>
+    <line x1="766" y1="76" x2="766" y2="524"/>
+    <line x1="846" y1="76" x2="846" y2="524"/>
+    <line x1="926" y1="76" x2="926" y2="524"/>
+    <line x1="1006" y1="76" x2="1006" y2="524"/>
+    <line x1="1086" y1="76" x2="1086" y2="524"/>
+    <line x1="1166" y1="76" x2="1166" y2="524"/>
+  </g>
+  <g fill="#52525B" font-size="13" font-weight="700" text-anchor="middle" class="f">
+    <text x="326" y="106">1月</text><text x="406" y="106">2月</text><text x="486" y="106">3月</text>
+    <text x="566" y="106">4月</text><text x="646" y="106">5月</text><text x="726" y="106">6月</text>
+    <text x="806" y="106">7月</text><text x="886" y="106">8月</text><text x="966" y="106">9月</text>
+    <text x="1046" y="106">10月</text><text x="1126" y="106">11月</text><text x="1205" y="106">12月</text>
+  </g>
+
+  <!-- 横向分隔线 -->
+  <g stroke="#EFECE6" stroke-width="1">
+    <line x1="36" y1="224" x2="1244" y2="224"/>
+    <line x1="36" y1="324" x2="1244" y2="324"/>
+    <line x1="36" y1="424" x2="1244" y2="424"/>
+  </g>
+
+  <!-- Row 1: 1-3月 MVP开发与内测 -->
+  <rect x="52" y="142" width="218" height="66" rx="10" fill="#EBF1F8"/>
+  <text x="68" y="168" fill="#14365D" font-size="14" font-weight="800" class="f">阶段一 · MVP 开发内测</text>
+  <text x="68" y="192" fill="#52525B" font-size="12" class="f">1—3月（单人主力+AI提效）</text>
+
+  <rect x="294" y="142" width="224" height="66" rx="12" fill="#14365D"/>
+  <text x="406" y="168" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" class="f">锁死 4 条 MVP 主链路</text>
+  <text x="406" y="190" text-anchor="middle" fill="#CBD5E1" font-size="11" class="f">认证焚毁 · 档案档期 · 匹配 · 存证</text>
+  <!-- 里程碑菱形 -->
+  <polygon points="526,163 538,175 526,187 514,175" fill="#C47B2B" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="550" y="179" fill="#14365D" font-size="12" font-weight="700" class="f">★ v1.0 微信提审上线 + 种子内测</text>
+
+  <!-- Row 2: 4-6月 毕业季实战 -->
+  <rect x="52" y="242" width="218" height="66" rx="10" fill="#FDF4E7"/>
+  <text x="68" y="268" fill="#C47B2B" font-size="14" font-weight="800" class="f">阶段二 · 毕业季实战</text>
+  <text x="68" y="292" fill="#52525B" font-size="12" class="f">4—6月（C 端流量波峰）</text>
+
+  <rect x="534" y="242" width="224" height="66" rx="12" fill="#C47B2B"/>
+  <text x="646" y="268" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" class="f">毕业照高峰压测 &amp; 校友迁移</text>
+  <text x="646" y="290" text-anchor="middle" fill="#FDF4E7" font-size="11" class="f">图床成本监控 · 毕业转青年摄影师</text>
+  <polygon points="766,263 778,275 766,287 754,275" fill="#14365D" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="790" y="279" fill="#C47B2B" font-size="12" font-weight="700" class="f">★ 60+ 摄影师跑通 C 端闭环</text>
+
+  <!-- Row 3: 7-8月 暑期沉淀与软著 -->
+  <rect x="52" y="342" width="218" height="66" rx="10" fill="#E8F7F0"/>
+  <text x="68" y="368" fill="#177E58" font-size="14" font-weight="800" class="f">阶段三 · 软著与 B 端升级</text>
+  <text x="68" y="392" fill="#52525B" font-size="12" class="f">7—8月（暑期迭代窗口）</text>
+
+  <rect x="774" y="342" width="144" height="66" rx="12" fill="#177E58"/>
+  <text x="846" y="368" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" class="f">软著申报 + 套餐</text>
+  <text x="846" y="390" text-anchor="middle" fill="#D1FAE5" font-size="11" class="f">3000+行原创源码</text>
+  <polygon points="926,363 938,375 926,387 914,375" fill="#C47B2B" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="950" y="379" fill="#177E58" font-size="12" font-weight="700" class="f">★ 申请计算机软件著作权 1 项</text>
+
+  <!-- Row 4: 9-12月 迎新季与年度结题 -->
+  <rect x="52" y="442" width="218" height="66" rx="10" fill="#F2F1EC"/>
+  <text x="68" y="468" fill="#18181B" font-size="14" font-weight="800" class="f">阶段四 · 迎新季与结题</text>
+  <text x="68" y="492" fill="#52525B" font-size="12" class="f">9—12月（B 端拉新验收）</text>
+
+  <rect x="934" y="442" width="292" height="66" rx="12" fill="#334155"/>
+  <text x="1080" y="468" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" class="f">社团跟拍放量 + 年度信用归档与复盘</text>
+  <text x="1080" y="490" text-anchor="middle" fill="#CBD5E1" font-size="11" class="f">军训/晚会 B 端套餐 · 沉淀 ≥120 单存证数据 · 赛事支撑</text>
+
+  <!-- 底部 4 大硬性交付 KPI 卡片 -->
+  <g filter="url(#sh3)">
+    <rect x="36" y="544" width="286" height="104" rx="14" fill="#FFFFFF" stroke="#E6E4DD" stroke-width="1.5"/>
+    <rect x="343" y="544" width="286" height="104" rx="14" fill="#FFFFFF" stroke="#E6E4DD" stroke-width="1.5"/>
+    <rect x="650" y="544" width="286" height="104" rx="14" fill="#FFFFFF" stroke="#E6E4DD" stroke-width="1.5"/>
+    <rect x="958" y="544" width="286" height="104" rx="14" fill="#14365D"/>
+  </g>
+
+  <text x="58" y="574" fill="#14365D" font-size="13" font-weight="700" class="f">交付物 01 · 可运行产品</text>
+  <text x="58" y="604" fill="#18181B" font-size="20" font-weight="800" class="f">微信小程序 v1.0</text>
+  <text x="58" y="628" fill="#52525B" font-size="12" class="f">2027年3月底前完成上线内测</text>
+
+  <text x="365" y="574" fill="#177E58" font-size="13" font-weight="700" class="f">交付物 02 · 知识产权</text>
+  <text x="365" y="604" fill="#18181B" font-size="20" font-weight="800" class="f">计算机软件著作权 ×1</text>
+  <text x="365" y="628" fill="#52525B" font-size="12" class="f">3000+ 行原创源码 + 规范操作手册</text>
+
+  <text x="672" y="574" fill="#C47B2B" font-size="13" font-weight="700" class="f">交付物 03 · 数据验证承载</text>
+  <text x="672" y="604" fill="#18181B" font-size="20" font-weight="800" class="f">60+ 摄影师 / 120+ 单</text>
+  <text x="672" y="628" fill="#52525B" font-size="12" class="f">服务 ≥800 注册用户，全链路留痕</text>
+
+  <text x="980" y="574" fill="#FBD38D" font-size="13" font-weight="700" class="f">交付物 04 · 工程与成本底线</text>
+  <text x="980" y="604" fill="#FFFFFF" font-size="20" font-weight="800" class="f">≤ ¥3000 全年稳控</text>
+  <text x="980" y="628" fill="#CBD5E1" font-size="12" class="f">工业级 Git 规范 · 0 资金池 · 0 隐私留存</text>
+</svg>

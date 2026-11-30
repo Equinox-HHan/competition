@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680">
+  <defs>
+    <style>
+      .f { font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
+      .mono { font-family: Consolas, Menlo, monospace; }
+    </style>
+    <filter id="sh2" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#14365D" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#14365D"/>
+    </marker>
+    <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#177E58"/>
+    </marker>
+    <marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B93848"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1280" height="680" rx="20" fill="#FAF9F6"/>
+  <rect x="1" y="1" width="1278" height="678" rx="19" fill="none" stroke="#E6E4DD" stroke-width="1.5"/>
+
+  <!-- 顶栏 -->
+  <rect x="36" y="26" width="166" height="28" rx="14" fill="#14365D"/>
+  <text x="119" y="45" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" class="f">P2 · 算法与安全防线</text>
+  <text x="218" y="45" fill="#52525B" font-size="14" font-weight="600" class="f">一期稳落地、二期留接口 · 客户端零信任存证 × 《个保法》审完即焚</text>
+
+  <!-- ==================== 左侧半幅：匹配算法与 AI 演进 (x=36..626) ==================== -->
+  <g filter="url(#sh2)">
+    <rect x="36" y="76" width="590" height="572" rx="16" fill="#FFFFFF" stroke="#E6E4DD" stroke-width="1.5"/>
+  </g>
+  <rect x="36" y="76" width="590" height="52" rx="16" fill="#14365D"/>
+  <rect x="36" y="110" width="590" height="18" fill="#14365D"/>
+  <text x="60" y="108" fill="#FFFFFF" font-size="16" font-weight="700" class="f">A. 风格匹配引擎：一期标签秒算 → 二期 AI 演进</text>
+
+  <!-- Phase 1 框 -->
+  <rect x="58" y="148" width="546" height="280" rx="12" fill="#F8FAFC" stroke="#D7E2EE" stroke-width="1.2"/>
+  <rect x="74" y="162" width="168" height="24" rx="12" fill="#14365D"/>
+  <text x="158" y="178" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700" class="f">MVP 一期（零 GPU 开销）</text>
+  <text x="256" y="179" fill="#52525B" font-size="12" font-weight="600" class="f">云函数毫秒级实时匹配</text>
+
+  <!-- 流程节点 1 -> 2 -> 3 -->
+  <rect x="74" y="202" width="150" height="82" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="149" y="226" text-anchor="middle" fill="#14365D" font-size="13" font-weight="700" class="f">1. 结构化需求输入</text>
+  <text x="149" y="248" text-anchor="middle" fill="#52525B" font-size="11" class="f">日系 / 胶片 / 毕业照</text>
+  <text x="149" y="266" text-anchor="middle" fill="#52525B" font-size="11" class="f">日期 · 预算 · 校区</text>
+
+  <line x1="226" y1="243" x2="248" y2="243" stroke="#14365D" stroke-width="2" marker-end="url(#arN)"/>
+
+  <rect x="254" y="202" width="144" height="82" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="326" y="226" text-anchor="middle" fill="#177E58" font-size="13" font-weight="700" class="f">2. 硬条件过滤层</text>
+  <text x="326" y="248" text-anchor="middle" fill="#52525B" font-size="11" class="f">本校实名认证校验</text>
+  <text x="326" y="266" text-anchor="middle" fill="#52525B" font-size="11" class="f">剔除忙碌/已约档期</text>
+
+  <line x1="400" y1="243" x2="422" y2="243" stroke="#14365D" stroke-width="2" marker-end="url(#arN)"/>
+
+  <rect x="428" y="202" width="160" height="82" rx="10" fill="#EBF1F8" stroke="#14365D"/>
+  <text x="508" y="226" text-anchor="middle" fill="#14365D" font-size="13" font-weight="700" class="f">3. 多因子排序输出</text>
+  <text x="508" y="248" text-anchor="middle" fill="#18181B" font-size="11" font-weight="600" class="f">TF-IDF 余弦相似度</text>
+  <text x="508" y="266" text-anchor="middle" fill="#52525B" font-size="11" class="f">+ 贝叶斯信用分加权</text>
+
+  <!-- 排序权重可视化条 -->
+  <text x="74" y="314" fill="#18181B" font-size="12" font-weight="700" class="f">综合排序权重分布（杜绝“花钱买排名破坏信任”）：</text>
+  <rect x="74" y="326" width="231" height="28" rx="6" fill="#14365D"/>
+  <text x="189" y="344" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" class="f">风格标签相似度 45%</text>
+
+  <rect x="309" y="326" width="128" height="28" rx="6" fill="#177E58"/>
+  <text x="373" y="344" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" class="f">信用分 25%</text>
+
+  <rect x="441" y="326" width="77" height="28" rx="6" fill="#C47B2B"/>
+  <text x="479" y="344" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" class="f">预算 15%</text>
+
+  <rect x="522" y="326" width="66" height="28" rx="6" fill="#64748B"/>
+  <text x="555" y="344" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" class="f">同校/VIP</text>
+
+  <text x="74" y="382" fill="#52525B" font-size="11" class="f">• 同校区加权 10%，会员置顶权重硬锁上限 5%，保证优质口碑摄影师始终靠前。</text>
+  <text x="74" y="404" fill="#52525B" font-size="11" class="f">• 贝叶斯信用分平滑（先验均值 4.2），防止“仅拍 1 单拿 5 星”的新号异常霸榜。</text>
+
+  <!-- 演进箭头 -->
+  <line x1="331" y1="428" x2="331" y2="462" stroke="#C47B2B" stroke-width="2" stroke-dasharray="5,4"/>
+  <rect x="206" y="434" width="250" height="22" rx="11" fill="#FDF4E7" stroke="#ECC99E"/>
+  <text x="331" y="449" text-anchor="middle" fill="#C47B2B" font-size="11" font-weight="700" class="f">数据表已预留 image_embedding 向量字段</text>
+
+  <!-- Phase 2 AI 演进框 -->
+  <rect x="58" y="468" width="546" height="156" rx="12" fill="#FFFDF9" stroke="#ECC99E" stroke-width="1.5"/>
+  <rect x="74" y="482" width="176" height="24" rx="12" fill="#C47B2B"/>
+  <text x="162" y="498" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700" class="f">二期 AI 升级（专业壁垒）</text>
+  <text x="264" y="499" fill="#8A5316" font-size="12" font-weight="700" class="f">平滑接入开源多模态视觉模型</text>
+
+  <rect x="74" y="520" width="154" height="82" rx="10" fill="#FDF4E7"/>
+  <text x="151" y="546" text-anchor="middle" fill="#8A5316" font-size="13" font-weight="700" class="f">用户上传参考样图</text>
+  <text x="151" y="568" text-anchor="middle" fill="#52525B" font-size="11" class="f">解决“说不清想要</text>
+  <text x="151" y="586" text-anchor="middle" fill="#52525B" font-size="11" class="f">什么风格色调”痛点</text>
+
+  <line x1="230" y1="561" x2="252" y2="561" stroke="#C47B2B" stroke-width="2"/>
+
+  <rect x="256" y="520" width="160" height="82" rx="10" fill="#FDF4E7"/>
+  <text x="336" y="546" text-anchor="middle" fill="#8A5316" font-size="13" font-weight="700" class="mono">Chinese-CLIP</text>
+  <text x="336" y="568" text-anchor="middle" fill="#52525B" font-size="11" class="f">异步提取 512 维</text>
+  <text x="336" y="586" text-anchor="middle" fill="#52525B" font-size="11" class="f">作品视觉语义向量</text>
+
+  <line x1="418" y1="561" x2="440" y2="561" stroke="#C47B2B" stroke-width="2"/>
+
+  <rect x="444" y="520" width="144" height="82" rx="10" fill="#18181B"/>
+  <text x="516" y="548" text-anchor="middle" fill="#FBD38D" font-size="13" font-weight="700" class="f">以图搜摄影师</text>
+  <text x="516" y="570" text-anchor="middle" fill="#E2E8F0" font-size="11" class="f">向量余弦近邻检索</text>
+  <text x="516" y="588" text-anchor="middle" fill="#94A3B8" font-size="10" class="f">作品破千后按需启用</text>
+
+  <!-- ==================== 右侧半幅：服务端零信任安全与隐私防线 (x=654..1244) ==================== -->
+  <g filter="url(#sh2)">
+    <rect x="654" y="76" width="590" height="572" rx="16" fill="#FFFFFF" stroke="#E6E4DD" stroke-width="1.5"/>
+  </g>
+  <rect x="654" y="76" width="590" height="52" rx="16" fill="#177E58"/>
+  <rect x="654" y="110" width="590" height="18" fill="#177E58"/>
+  <text x="678" y="108" fill="#FFFFFF" font-size="16" font-weight="700" class="f">B. 服务端零信任防线：存证防刷单 × 证件“阅后即焚”</text>
+
+  <!-- 上半部：无资金流存证防刷单 -->
+  <rect x="676" y="148" width="546" height="236" rx="12" fill="#F6FAF8" stroke="#CBE7DA" stroke-width="1.2"/>
+  <rect x="692" y="162" width="184" height="24" rx="12" fill="#177E58"/>
+  <text x="784" y="178" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700" class="f">防线 1：交付存证与反作弊</text>
+  <text x="890" y="179" fill="#52525B" font-size="12" font-weight="600" class="f">破解“无资金流如何防刷单”</text>
+
+  <rect x="692" y="200" width="150" height="74" rx="10" fill="#FFFFFF" stroke="#CBE7DA"/>
+  <text x="767" y="224" text-anchor="middle" fill="#18181B" font-size="13" font-weight="700" class="f">上传交付样片</text>
+  <text x="767" y="246" text-anchor="middle" fill="#52525B" font-size="11" class="f">绑定已锁档的</text>
+  <text x="767" y="262" text-anchor="middle" fill="#52525B" font-size="11" class="f">双向订单卡 ID</text>
+
+  <line x1="844" y1="237" x2="866" y2="237" stroke="#177E58" stroke-width="2" marker-end="url(#arG)"/>
+
+  <rect x="872" y="200" width="168" height="74" rx="10" fill="#141B24"/>
+  <text x="956" y="222" text-anchor="middle" fill="#8CD3B8" font-size="12" font-weight="700" class="mono">SHA-256 + ServerTS</text>
+  <text x="956" y="244" text-anchor="middle" fill="#FFFFFF" font-size="11" class="f">云函数直算文件指纹</text>
+  <text x="956" y="262" text-anchor="middle" fill="#94A3B8" font-size="10" class="f">写入只读表 · 禁止改删</text>
+
+  <line x1="1042" y1="237" x2="1064" y2="237" stroke="#177E58" stroke-width="2" marker-end="url(#arG)"/>
+
+  <rect x="1070" y="200" width="136" height="74" rx="10" fill="#FFFFFF" stroke="#177E58"/>
+  <text x="1138" y="224" text-anchor="middle" fill="#177E58" font-size="13" font-weight="800" class="f">权重 1.0× 生效</text>
+  <text x="1138" y="246" text-anchor="middle" fill="#52525B" font-size="11" class="f">无凭证纯文字</text>
+  <text x="1138" y="262" text-anchor="middle" fill="#B93848" font-size="11" font-weight="700" class="f">权重骤降至 0.3×</text>
+
+  <!-- 三道反作弊徽章 -->
+  <rect x="692" y="292" width="164" height="74" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="774" y="316" text-anchor="middle" fill="#14365D" font-size="12" font-weight="700" class="f">同设备指纹拦截</text>
+  <text x="774" y="336" text-anchor="middle" fill="#52525B" font-size="11" class="f">7天内同机互评</text>
+  <text x="774" y="354" text-anchor="middle" fill="#B93848" font-size="11" font-weight="700" class="f">判定作弊 · 权重归零</text>
+
+  <rect x="868" y="292" width="164" height="74" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="950" y="316" text-anchor="middle" fill="#14365D" font-size="12" font-weight="700" class="f">异常频次降权</text>
+  <text x="950" y="336" text-anchor="middle" fill="#52525B" font-size="11" class="f">24h 突增 / 重复互刷</text>
+  <text x="950" y="354" text-anchor="middle" fill="#C47B2B" font-size="11" font-weight="700" class="f">自动降权至 0.1~0.2×</text>
+
+  <rect x="1044" y="292" width="162" height="74" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="1125" y="316" text-anchor="middle" fill="#14365D" font-size="12" font-weight="700" class="f">10% 自动随机抽检</text>
+  <text x="1125" y="336" text-anchor="middle" fill="#52525B" font-size="11" class="f">订单完成触发入队</text>
+  <text x="1125" y="354" text-anchor="middle" fill="#177E58" font-size="11" font-weight="700" class="f">运营回访 + 调解复核</text>
+
+  <!-- 下半部：《个保法》只验不存流水线 -->
+  <rect x="676" y="404" width="546" height="220" rx="12" fill="#FDF5F6" stroke="#F2C8D0" stroke-width="1.2"/>
+  <rect x="692" y="418" width="218" height="24" rx="12" fill="#B93848"/>
+  <text x="801" y="434" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700" class="f">防线 2：《个保法》只验不存闭环</text>
+  <text x="924" y="435" fill="#7F1D2B" font-size="12" font-weight="600" class="f">库里无明文证件可泄露</text>
+
+  <rect x="692" y="456" width="150" height="84" rx="10" fill="#FFFFFF" stroke="#F2C8D0"/>
+  <text x="767" y="480" text-anchor="middle" fill="#18181B" font-size="12" font-weight="700" class="f">1. 单独同意+年龄拦截</text>
+  <text x="767" y="502" text-anchor="middle" fill="#52525B" font-size="11" class="f">证件传至私有临时区</text>
+  <text x="767" y="520" text-anchor="middle" fill="#B93848" font-size="11" font-weight="700" class="f">严禁未满18岁注册</text>
+
+  <line x1="844" y1="498" x2="866" y2="498" stroke="#B93848" stroke-width="2" marker-end="url(#arR)"/>
+
+  <rect x="872" y="456" width="160" height="84" rx="10" fill="#FFFFFF" stroke="#F2C8D0"/>
+  <text x="952" y="480" text-anchor="middle" fill="#14365D" font-size="12" font-weight="700" class="f">2. 三级解耦核验</text>
+  <text x="952" y="502" text-anchor="middle" fill="#52525B" font-size="11" class="f">L3双证 / L2学信网OCR</text>
+  <text x="952" y="520" text-anchor="middle" fill="#14365D" font-size="11" font-weight="600" class="f">L1校内CAS预留适配器</text>
+
+  <line x1="1034" y1="498" x2="1056" y2="498" stroke="#B93848" stroke-width="2" marker-end="url(#arR)"/>
+
+  <rect x="1062" y="456" width="144" height="84" rx="10" fill="#B93848"/>
+  <text x="1134" y="480" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800" class="f">3. 审完瞬间销毁</text>
+  <text x="1134" y="502" text-anchor="middle" fill="#FDE8EB" font-size="11" class="mono">cloud.deleteFile</text>
+  <text x="1134" y="520" text-anchor="middle" fill="#FDE8EB" font-size="10" class="f">仅存不可逆加盐哈希</text>
+
+  <rect x="692" y="556" width="514" height="50" rx="10" fill="#FFFFFF" stroke="#F2C8D0"/>
+  <text x="949" y="577" text-anchor="middle" fill="#18181B" font-size="12" font-weight="700" class="f">双重隐私兜底：24 小时云端定时清理脚本 + 用户一键“注销即级联删除”</text>
+  <text x="949" y="596" text-anchor="middle" fill="#52525B" font-size="11" class="f">同时接入微信官方免费 mediaCheckAsync / msgSecCheck 拦截违规图片与文案</text>
+</svg>

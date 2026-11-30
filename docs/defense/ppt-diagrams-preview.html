@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>南焦光年 · 3 张 PPT 高清技术配图预览与 PNG 导出工具</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #F3F2EE;
+      color: #18181B;
+      margin: 0;
+      padding: 28px 24px 64px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .head {
+      background: #FFFFFF;
+      border: 1px solid #E6E4DD;
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .head h1 { font-size: 18px; margin: 0 0 4px; color: #14365D; }
+    .head p { font-size: 13px; margin: 0; color: #52525B; }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E6E4DD;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 26px;
+      box-shadow: 0 8px 24px rgba(20, 54, 93, 0.06);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .card-title { font-size: 15px; font-weight: 700; color: #18181B; }
+    .btn {
+      background: #14365D;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: #1D497A; }
+    .img-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+    .tip {
+      font-size: 12px;
+      color: #177E58;
+      background: #E8F7F0;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>南焦光年 · 曾钜涵 1.5 分钟答辩 3 张高清技术配图（16:9 矢量版）</h1>
+        <p>周林枫可直接将 <code>docs/defense/diagrams/</code> 下的 <code>.svg</code> 拖入 PowerPoint/WPS（无限放大不糊）；如需图片格式，点击下方按钮即可导出 2560×1360 超清 PNG。</p>
+      </div>
+      <div class="tip">建议配色：暖白底 #FAF9F6 / 华师深蓝 #14365D / 暖琥珀 #C47B2B</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Slide 1（0:08–0:36）· 轻量化云开发架构与 3000 元预算精算</div>
+        <button class="btn" onclick="exportPng('img1', 'P1-轻量化云开发架构与预算.png')">导出 2x 超清 PNG (2560×1360)</button>
+      </div>
+      <div class="img-box"><img id="img1" src="./diagrams/diagram-p1-architecture.svg" alt="P1架构图" /></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Slide 2（0:36–1:06）· 风格匹配算法演进与服务端零信任安全防线</div>
+        <button class="btn" onclick="exportPng('img2', 'P2-算法演进与服务端安全防线.png')">导出 2x 超清 PNG (2560×1360)</button>
+      </div>
+      <div class="img-box"><img id="img2" src="./diagrams/diagram-p2-engine-trust.svg" alt="P2算法安全图" /></div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <div class="card-title">Slide 3（1:06–1:30）· 2027 全年研发排期与软著交付路线图</div>
+        <button class="btn" onclick="exportPng('img3', 'P3-研发排期与软著交付甘特图.png')">导出 2x 超清 PNG (2560×1360)</button>
+      </div>
+      <div class="img-box"><img id="img3" src="./diagrams/diagram-p3-roadmap.svg" alt="P3研发甘特图" /></div>
+    </div>
+  </div>
+
+  <script>
+    function exportPng(imgId, filename) {
+      const img = document.getElementById(imgId);
+      const canvas = document.createElement('canvas');
+      canvas.width = 2560;
+      canvas.height = 1360;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FAF9F6';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      try {
+        const link = document.createElement('a');
+        link.download = filename;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (e) {
+        alert('本地 file:// 直接导出若受浏览器跨域限制，请直接将 diagrams/ 目录下的 .svg 文件拖入 PowerPoint 或 WPS（效果更清晰），或用 VS Code Live Server 打开本页导出 PNG。');
+      }
+    }
+  </script>
+</body>
+</html>

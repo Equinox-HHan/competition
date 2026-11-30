@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680">
+  <defs>
+    <style>
+      .f { font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
+      .mono { font-family: Consolas, Menlo, monospace; }
+    </style>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#14365D" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrowNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#14365D"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C47B2B"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1280" height="680" rx="20" fill="#FAF9F6"/>
+  <rect x="1" y="1" width="1278" height="678" rx="19" fill="none" stroke="#E6E4DD" stroke-width="1.5"/>
+
+  <!-- 顶部图注标签 -->
+  <rect x="36" y="26" width="132" height="28" rx="14" fill="#14365D"/>
+  <text x="102" y="45" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" class="f">P1 · 技术架构图</text>
+  <text x="184" y="45" fill="#52525B" font-size="14" font-weight="600" class="f">微信云开发 Serverless 免运维架构 × 全表 school_id 多校隔离 × 3000 元成本精算</text>
+
+  <!-- ==================== 左侧主架构区 (x=36..846) ==================== -->
+  <!-- Layer 1: 前端与低代码入口 -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="76" width="810" height="142" rx="16" fill="#FFFFFF" stroke="#E6E4DD" stroke-width="1.5"/>
+  </g>
+  <rect x="36" y="76" width="10" height="142" rx="5" fill="#14365D"/>
+  <text x="64" y="106" fill="#14365D" font-size="16" font-weight="700" class="f">表现层：微信小程序（原生 TS + TDesign）+ 低代码后台</text>
+  <rect x="616" y="88" width="212" height="24" rx="12" fill="#E8F7F0"/>
+  <text x="722" y="104" text-anchor="middle" fill="#177E58" font-size="12" font-weight="700" class="f">前端双规格压缩 ≤300KB/图</text>
+
+  <rect x="64" y="124" width="180" height="76" rx="10" fill="#F6F8FB" stroke="#D7E2EE"/>
+  <text x="154" y="152" text-anchor="middle" fill="#18181B" font-size="14" font-weight="700" class="f">C 端同学入口</text>
+  <text x="154" y="176" text-anchor="middle" fill="#52525B" font-size="12" class="f">标签检索 · 双向订单卡</text>
+
+  <rect x="258" y="124" width="180" height="76" rx="10" fill="#F6F8FB" stroke="#D7E2EE"/>
+  <text x="348" y="152" text-anchor="middle" fill="#18181B" font-size="14" font-weight="700" class="f">摄影师工作台</text>
+  <text x="348" y="176" text-anchor="middle" fill="#52525B" font-size="12" class="f">数字档案 · 自主档期</text>
+
+  <rect x="452" y="124" width="180" height="76" rx="10" fill="#FDF8F1" stroke="#F0D9B8"/>
+  <text x="542" y="152" text-anchor="middle" fill="#18181B" font-size="14" font-weight="700" class="f">B 端社团通道</text>
+  <text x="542" y="176" text-anchor="middle" fill="#52525B" font-size="12" class="f">阶梯跟拍套餐 (200-800元)</text>
+
+  <rect x="646" y="124" width="182" height="76" rx="10" fill="#F2F1EC" stroke="#DDDAD2"/>
+  <text x="737" y="152" text-anchor="middle" fill="#18181B" font-size="14" font-weight="700" class="f">CloudBase CMS</text>
+  <text x="737" y="176" text-anchor="middle" fill="#52525B" font-size="12" class="f">低代码审核 · 抽检调解</text>
+
+  <!-- 连接箭头 1→2 -->
+  <line x1="240" y1="218" x2="240" y2="254" stroke="#14365D" stroke-width="2" marker-end="url(#arrowNavy)"/>
+  <line x1="440" y1="218" x2="440" y2="254" stroke="#14365D" stroke-width="2" marker-end="url(#arrowNavy)"/>
+  <line x1="640" y1="218" x2="640" y2="254" stroke="#14365D" stroke-width="2" marker-end="url(#arrowNavy)"/>
+  <rect x="330" y="224" width="220" height="22" rx="11" fill="#EBF1F8"/>
+  <text x="440" y="239" text-anchor="middle" fill="#14365D" font-size="11" font-weight="700" class="f">微信原生 OPENID 鉴权 · 客户端零信任</text>
+
+  <!-- Layer 2: Serverless 云函数层 -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="262" width="810" height="156" rx="16" fill="#14365D"/>
+  </g>
+  <text x="64" y="294" fill="#FFFFFF" font-size="16" font-weight="700" class="f">服务层：微信云开发 CloudBase（Node.js Serverless 云函数 · 按量计费免运维）</text>
+  <rect x="698" y="275" width="130" height="24" rx="12" fill="rgba(255,255,255,0.16)"/>
+  <text x="763" y="291" text-anchor="middle" fill="#EBF1F8" font-size="11" font-weight="700" class="f">绝不触碰资金流</text>
+
+  <rect x="64" y="314" width="180" height="84" rx="10" fill="rgba(255,255,255,0.11)" stroke="rgba(255,255,255,0.22)"/>
+  <text x="154" y="340" text-anchor="middle" fill="#8CD3B8" font-size="13" font-weight="700" class="mono">auth-service</text>
+  <text x="154" y="362" text-anchor="middle" fill="#FFFFFF" font-size="12" class="f">三级认证 + OCR</text>
+  <text x="154" y="382" text-anchor="middle" fill="#CBD5E1" font-size="11" class="f">审完即焚 · 18岁拦截</text>
+
+  <rect x="258" y="314" width="180" height="84" rx="10" fill="rgba(255,255,255,0.11)" stroke="rgba(255,255,255,0.22)"/>
+  <text x="348" y="340" text-anchor="middle" fill="#FBD38D" font-size="13" font-weight="700" class="mono">match-engine</text>
+  <text x="348" y="362" text-anchor="middle" fill="#FFFFFF" font-size="12" class="f">风格标签余弦匹配</text>
+  <text x="348" y="382" text-anchor="middle" fill="#CBD5E1" font-size="11" class="f">档期过滤 · AI接口预留</text>
+
+  <rect x="452" y="314" width="180" height="84" rx="10" fill="rgba(255,255,255,0.11)" stroke="rgba(255,255,255,0.22)"/>
+  <text x="542" y="340" text-anchor="middle" fill="#93C5FD" font-size="13" font-weight="700" class="mono">order-trust</text>
+  <text x="542" y="362" text-anchor="middle" fill="#FFFFFF" font-size="12" class="f">双向订单状态机</text>
+  <text x="542" y="382" text-anchor="middle" fill="#CBD5E1" font-size="11" class="f">SHA-256 + 服务端时间戳</text>
+
+  <rect x="646" y="314" width="182" height="84" rx="10" fill="rgba(255,255,255,0.11)" stroke="rgba(255,255,255,0.22)"/>
+  <text x="737" y="340" text-anchor="middle" fill="#FCA5A5" font-size="13" font-weight="700" class="mono">credit-antifraud</text>
+  <text x="737" y="362" text-anchor="middle" fill="#FFFFFF" font-size="12" class="f">1.0 / 0.3 加权贝叶斯</text>
+  <text x="737" y="382" text-anchor="middle" fill="#CBD5E1" font-size="11" class="f">同设备拦截 · 10%抽检</text>
+
+  <!-- 连接箭头 2→3 -->
+  <line x1="200" y1="418" x2="200" y2="456" stroke="#14365D" stroke-width="2" marker-end="url(#arrowNavy)"/>
+  <line x1="440" y1="418" x2="440" y2="456" stroke="#14365D" stroke-width="2" marker-end="url(#arrowNavy)"/>
+  <line x1="680" y1="418" x2="680" y2="456" stroke="#14365D" stroke-width="2" marker-end="url(#arrowNavy)"/>
+
+  <!-- Layer 3: 数据与存储层 -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="464" width="810" height="184" rx="16" fill="#FFFFFF" stroke="#E6E4DD" stroke-width="1.5"/>
+  </g>
+  <rect x="36" y="464" width="10" height="184" rx="5" fill="#C47B2B"/>
+  <text x="64" y="494" fill="#18181B" font-size="16" font-weight="700" class="f">数据与存储层：全表强制携带多校租户字段</text>
+  <rect x="394" y="476" width="104" height="24" rx="6" fill="#FDF4E7" stroke="#ECC99E"/>
+  <text x="446" y="492" text-anchor="middle" fill="#C47B2B" font-size="13" font-weight="700" class="mono">school_id</text>
+  <text x="510" y="494" fill="#52525B" font-size="13" font-weight="600" class="f">（首年 SCNU，多校复制零重构）</text>
+
+  <rect x="64" y="514" width="248" height="114" rx="12" fill="#F6F8FB" stroke="#D7E2EE"/>
+  <text x="82" y="540" fill="#14365D" font-size="14" font-weight="700" class="f">CloudBase NoSQL（10 核心集合）</text>
+  <text x="82" y="564" fill="#52525B" font-size="12" class="mono">users / portfolios / schedules</text>
+  <text x="82" y="584" fill="#52525B" font-size="12" class="mono">orders / delivery_evidences(只读)</text>
+  <text x="82" y="604" fill="#52525B" font-size="12" class="mono">reviews / audit_sampling_queue</text>
+
+  <rect x="328" y="514" width="240" height="114" rx="12" fill="#F6FAF8" stroke="#CBE7DA"/>
+  <text x="346" y="540" fill="#177E58" font-size="14" font-weight="700" class="f">云存储 CDN（作品压缩图）</text>
+  <text x="346" y="564" fill="#52525B" font-size="12" class="f">• 列表缩略图 ≤ 600px</text>
+  <text x="346" y="584" fill="#52525B" font-size="12" class="f">• 详情带水印图 ≤ 1280px</text>
+  <text x="346" y="604" fill="#177E58" font-size="12" font-weight="700" class="f">→ 流量与存储成本直降 85%</text>
+
+  <rect x="584" y="514" width="244" height="114" rx="12" fill="#FDF3F5" stroke="#F2C8D0"/>
+  <text x="602" y="540" fill="#B93848" font-size="14" font-weight="700" class="f">临时私有隔离区 /tmp-verify/</text>
+  <text x="602" y="564" fill="#52525B" font-size="12" class="f">• 禁止公网读取，仅云函数可见</text>
+  <text x="602" y="584" fill="#52525B" font-size="12" class="f">• 审完瞬间物理 deleteFile 销毁</text>
+  <text x="602" y="604" fill="#B93848" font-size="12" font-weight="700" class="f">→ 24h 定时脚本兜底清零</text>
+
+  <!-- ==================== 右侧：3000元预算精算 & 扩张卡片 (x=870..1244) ==================== -->
+  <!-- Card A: 3000 元预算精算 -->
+  <g filter="url(#shadow)">
+    <rect x="870" y="76" width="374" height="342" rx="16" fill="#FFFFFF" stroke="#E6E4DD" stroke-width="1.5"/>
+  </g>
+  <text x="896" y="110" fill="#18181B" font-size="16" font-weight="700" class="f">年度技术预算精算</text>
+  <rect x="1096" y="88" width="124" height="28" rx="14" fill="#E8F7F0"/>
+  <text x="1158" y="107" text-anchor="middle" fill="#177E58" font-size="13" font-weight="800" class="f">总额 ≤ ¥3000</text>
+
+  <!-- 预算进度条 1 -->
+  <text x="896" y="150" fill="#18181B" font-size="13" font-weight="700" class="f">微信云开发基础套餐（云函数+DB+CDN）</text>
+  <text x="1220" y="150" text-anchor="end" fill="#14365D" font-size="13" font-weight="800" class="f">¥200 - ¥600</text>
+  <rect x="896" y="160" width="324" height="12" rx="6" fill="#F2F1EC"/>
+  <rect x="896" y="160" width="68" height="12" rx="6" fill="#14365D"/>
+
+  <!-- 预算进度条 2 -->
+  <text x="896" y="204" fill="#18181B" font-size="13" font-weight="700" class="f">OCR 核验与微信内容安全接口</text>
+  <text x="1220" y="204" text-anchor="end" fill="#177E58" font-size="13" font-weight="800" class="f">¥0 - ¥500</text>
+  <rect x="896" y="214" width="324" height="12" rx="6" fill="#F2F1EC"/>
+  <rect x="896" y="214" width="54" height="12" rx="6" fill="#177E58"/>
+  <text x="896" y="242" fill="#8A8A93" font-size="11" class="f">优先吃满腾讯云 OCR 月度免费额度 &amp; 微信免费安全检测</text>
+
+  <!-- 预算进度条 3 -->
+  <text x="896" y="276" fill="#18181B" font-size="13" font-weight="700" class="f">后期主体认证 / 域名与备案预留</text>
+  <text x="1220" y="276" text-anchor="end" fill="#C47B2B" font-size="13" font-weight="800" class="f">¥400 - ¥700</text>
+  <rect x="896" y="286" width="324" height="12" rx="6" fill="#F2F1EC"/>
+  <rect x="896" y="286" width="76" height="12" rx="6" fill="#C47B2B"/>
+
+  <!-- 预算进度条 4 -->
+  <text x="896" y="330" fill="#18181B" font-size="13" font-weight="700" class="f">流量突发扩容 &amp; 软著申报冗余</text>
+  <text x="1220" y="330" text-anchor="end" fill="#52525B" font-size="13" font-weight="800" class="f">¥1200+</text>
+  <rect x="896" y="340" width="324" height="12" rx="6" fill="#F2F1EC"/>
+  <rect x="896" y="340" width="132" height="12" rx="6" fill="#64748B"/>
+
+  <rect x="896" y="370" width="324" height="32" rx="8" fill="#EBF1F8"/>
+  <text x="1058" y="390" text-anchor="middle" fill="#14365D" font-size="12" font-weight="700" class="f">首年 800-5000 用户无常驻 GPU/高配机开销</text>
+
+  <!-- Card B: 多校 SaaS 零重构路径 -->
+  <g filter="url(#shadow)">
+    <rect x="870" y="438" width="374" height="210" rx="16" fill="#FFFFFF" stroke="#E6E4DD" stroke-width="1.5"/>
+  </g>
+  <text x="896" y="472" fill="#18181B" font-size="16" font-weight="700" class="f">多校 SaaS 零重构扩张底座</text>
+  <text x="896" y="494" fill="#52525B" font-size="12" class="f">基于 school_id + RBAC 权限隔离，新校只需配合伙人账号</text>
+
+  <!-- 阶梯节点 -->
+  <rect x="896" y="514" width="94" height="66" rx="10" fill="#EBF1F8" stroke="#14365D"/>
+  <text x="943" y="542" text-anchor="middle" fill="#14365D" font-size="14" font-weight="800" class="f">Y1 · 1 校</text>
+  <text x="943" y="564" text-anchor="middle" fill="#52525B" font-size="11" class="f">华师自营打样</text>
+
+  <line x1="994" y1="547" x2="1012" y2="547" stroke="#C47B2B" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+  <rect x="1016" y="514" width="94" height="66" rx="10" fill="#FDF4E7" stroke="#ECC99E"/>
+  <text x="1063" y="542" text-anchor="middle" fill="#C47B2B" font-size="14" font-weight="800" class="f">Y2 · 5 校</text>
+  <text x="1063" y="564" text-anchor="middle" fill="#52525B" font-size="11" class="f">合伙人后台隔离</text>
+
+  <line x1="1114" y1="547" x2="1132" y2="547" stroke="#C47B2B" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+  <rect x="1136" y="514" width="86" height="66" rx="10" fill="#14365D"/>
+  <text x="1179" y="542" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800" class="f">Y5 · 60校</text>
+  <text x="1179" y="564" text-anchor="middle" fill="#CBD5E1" font-size="11" class="f">跨校B端调度</text>
+
+  <rect x="896" y="596" width="326" height="34" rx="8" fill="#F6FAF8" stroke="#CBE7DA"/>
+  <text x="1059" y="617" text-anchor="middle" fill="#177E58" font-size="12" font-weight="700" class="f">单校拓展成本从 3 万元降至 0.5 万元（降幅 83%）</text>
+</svg>
